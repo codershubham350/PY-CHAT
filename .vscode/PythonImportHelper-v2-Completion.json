@@ -1,0 +1,128 @@
+[
+    {
+        "label": "ChatOpenAI",
+        "importPath": "langchain_openai",
+        "description": "langchain_openai",
+        "isExtraImport": true,
+        "detail": "langchain_openai",
+        "documentation": {}
+    },
+    {
+        "label": "StrOutputParser",
+        "importPath": "langchain_core.output_parsers",
+        "description": "langchain_core.output_parsers",
+        "isExtraImport": true,
+        "detail": "langchain_core.output_parsers",
+        "documentation": {}
+    },
+    {
+        "label": "MessagesPlaceholder",
+        "importPath": "langchain_core.prompts",
+        "description": "langchain_core.prompts",
+        "isExtraImport": true,
+        "detail": "langchain_core.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "ChatPromptTemplate",
+        "importPath": "langchain_core.prompts",
+        "description": "langchain_core.prompts",
+        "isExtraImport": true,
+        "detail": "langchain_core.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "HumanMessagePromptTemplate",
+        "importPath": "langchain_core.prompts",
+        "description": "langchain_core.prompts",
+        "isExtraImport": true,
+        "detail": "langchain_core.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationBufferMemory",
+        "importPath": "langchain_classic.memory",
+        "description": "langchain_classic.memory",
+        "isExtraImport": true,
+        "detail": "langchain_classic.memory",
+        "documentation": {}
+    },
+    {
+        "label": "ConversationSummaryMemory",
+        "importPath": "langchain_classic.memory",
+        "description": "langchain_classic.memory",
+        "isExtraImport": true,
+        "detail": "langchain_classic.memory",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "set_debug",
+        "importPath": "langchain_classic.globals",
+        "description": "langchain_classic.globals",
+        "isExtraImport": true,
+        "detail": "langchain_classic.globals",
+        "documentation": {}
+    },
+    {
+        "label": "chat",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "chat = ChatOpenAI()\nload_dotenv()\nchat = ChatOpenAI()\n# memory = ConversationBufferMemory(\n#     chat_memory = FileChatMessageHistory(file_path=\"messages.json\"),\n#     memory_key=\"messages\", \n#     return_messages=True)\nmemory = ConversationSummaryMemory(\n    memory_key=\"messages\", \n    return_messages=True,",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "chat",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "chat = ChatOpenAI()\n# memory = ConversationBufferMemory(\n#     chat_memory = FileChatMessageHistory(file_path=\"messages.json\"),\n#     memory_key=\"messages\", \n#     return_messages=True)\nmemory = ConversationSummaryMemory(\n    memory_key=\"messages\", \n    return_messages=True,\n    llm=chat\n    )",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "memory",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "memory = ConversationSummaryMemory(\n    memory_key=\"messages\", \n    return_messages=True,\n    llm=chat\n    )\nprompt = ChatPromptTemplate(\n    input_variables=[\"content\", \"messages\"],\n    messages = [\n        MessagesPlaceholder(variable_name=\"messages\"),\n        HumanMessagePromptTemplate.from_template(\"{content}\")",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "prompt",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "prompt = ChatPromptTemplate(\n    input_variables=[\"content\", \"messages\"],\n    messages = [\n        MessagesPlaceholder(variable_name=\"messages\"),\n        HumanMessagePromptTemplate.from_template(\"{content}\")\n    ]\n)\nparser = StrOutputParser()\nchain = prompt | chat | parser\nwhile True:",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "parser",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "parser = StrOutputParser()\nchain = prompt | chat | parser\nwhile True:\n    content = input(\">>\")\n    memory_variables = memory.load_memory_variables({})\n    result  = chain.invoke({\n        \"content\": content,\n        \"messages\": memory_variables[\"messages\"]\n        })\n    memory.save_context(",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "chain",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "chain = prompt | chat | parser\nwhile True:\n    content = input(\">>\")\n    memory_variables = memory.load_memory_variables({})\n    result  = chain.invoke({\n        \"content\": content,\n        \"messages\": memory_variables[\"messages\"]\n        })\n    memory.save_context(\n        {\"input\": content }, ",
+        "detail": "main",
+        "documentation": {}
+    }
+]
